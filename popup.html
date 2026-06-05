@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>YouTube Safe Mode</title>
+  <style>
+    body {
+      font-family: system-ui, Arial, sans-serif;
+      width: 280px;
+      padding: 16px;
+      margin: 0;
+      background: #0f0f0f;
+      color: #fff;
+    }
+    h2 { margin: 0 0 12px; font-size: 15px; color: #ff0000; }
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #333;
+      font-size: 13px;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 12px;
+      background: #1a6b1a;
+      color: #6fff6f;
+    }
+    .badge.off { background: #6b1a1a; color: #ff6f6f; }
+    .info {
+      margin-top: 12px;
+      font-size: 11px;
+      color: #888;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <h2>YouTube Safe Mode 🛡️</h2>
+
+  <div class="status-row">
+    <span>חסימת דף בית</span>
+    <span class="badge" id="s-home">פעיל</span>
+  </div>
+  <div class="status-row">
+    <span>נטרול שורטס</span>
+    <span class="badge" id="s-shorts">פעיל</span>
+  </div>
+  <div class="status-row">
+    <span>הסתרת המלצות</span>
+    <span class="badge" id="s-sidebar">פעיל</span>
+  </div>
+  <div class="status-row">
+    <span>סינון אלימות</span>
+    <span class="badge" id="s-filter">פעיל</span>
+  </div>
+
+  <p class="info">
+    כל הפונקציות פעילות תמיד.<br>
+  </p>
+
+  <script src="popup.js"></script>
+</body>
+</html>

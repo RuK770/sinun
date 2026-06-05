@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Safe Mode",
+  "version": "1.0.0",
+  "description": "ניהול תוכן יוטיוב — חסימת דף בית, שורטס, סרגל צד והמלצות",
+
+  "permissions": [
+    "tabs",
+    "storage",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "*://*.youtube.com/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": [
+        "scripts/config.js",
+        "scripts/content_filter.js",
+        "scripts/sidebar_cleaner.js",
+        "scripts/shorts_converter.js",
+        "scripts/main.js"
+      ],
+      "css": ["styles/overrides.css"],
+      "run_at": "document_start"
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "YouTube Safe Mode"
+  }
+}

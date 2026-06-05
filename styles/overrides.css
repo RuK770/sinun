@@ -1,0 +1,48 @@
+/*
+ * overrides.css — כללי CSS שחלים מיידית (run_at: document_start).
+ * מונעים הבזק של תוכן לא רצוי לפני שה-JS מספיק לרוץ.
+ */
+
+/* ===== שורטס ===== */
+
+/* מדף שורטס בפיד */
+ytd-rich-shelf-renderer[is-shorts],
+ytd-reel-shelf-renderer {
+  display: none !important;
+}
+
+/* פריטי שורטס */
+ytd-reel-item-renderer,
+ytd-shorts {
+  display: none !important;
+}
+
+/* כפתור "Shorts" בסרגל הניווט השמאלי */
+ytd-guide-entry-renderer:has(a[href="/shorts"]),
+ytd-mini-guide-entry-renderer:has(a[href="/shorts"]) {
+  display: none !important;
+}
+
+/* ===== סרגל צד בדף צפייה ===== */
+
+/* מסתיר את כל עמודת ההמלצות */
+ytd-watch-flexy[is-two-columns_] #secondary {
+  display: none !important;
+}
+
+/* גיבוי — מחסיר גם כשה-class שונה */
+#secondary,
+#related {
+  display: none !important;
+}
+
+/* מרחיב את הנגן כשאין עמודה ימנית */
+ytd-watch-flexy #primary {
+  max-width: 100% !important;
+}
+
+/* ===== דף הבית ===== */
+/* מסתיר את תוכן ה-feed לרגע קצר עד שה-JS מנתב */
+ytd-browse[page-subtype="home"] ytd-rich-grid-renderer {
+  visibility: hidden !important;
+}
